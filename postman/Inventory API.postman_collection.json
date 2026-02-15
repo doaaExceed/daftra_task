@@ -1,0 +1,1581 @@
+{
+	"info": {
+		"_postman_id": "90accfd5-7cea-48fc-a983-0a8883806343",
+		"name": "Inventory API",
+		"description": "Inventory Management API - Warehouses, Stocks, Transfers",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "35108914",
+		"_collection_link": "https://atheebsoft.postman.co/workspace/Exceed~ee28edc3-b2ed-4f5e-8842-27ac3320da85/collection/35108914-90accfd5-7cea-48fc-a983-0a8883806343?action=share&source=collection_link&creator=35108914"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.environment.set(\"token\", pm.response.json().data.token);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"login"
+							]
+						},
+						"description": "Authenticate and get Bearer token"
+					},
+					"response": [
+						{
+							"name": "Login",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/login",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.6"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 15 Feb 2026 20:41:37 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Authenticated successfully.\",\n    \"token\": \"3|ElgpaK2kHXhL5VdIuMvy4C7YwpQsBLmJtZXnfkd525bbbcf7\",\n    \"token_type\": \"Bearer\",\n    \"user\": {\n        \"id\": 1,\n        \"name\": \"Test User\",\n        \"email\": \"test@example.com\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Current User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "3|ElgpaK2kHXhL5VdIuMvy4C7YwpQsBLmJtZXnfkd525bbbcf7",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"user"
+							]
+						},
+						"description": "Get authenticated user info"
+					},
+					"response": [
+						{
+							"name": "Get Current User",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/user",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"user"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.6"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 15 Feb 2026 20:42:00 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"name\": \"Test User\",\n    \"email\": \"test@example.com\",\n    \"email_verified_at\": \"2026-02-15T20:21:46.000000Z\",\n    \"created_at\": \"2026-02-15T20:21:46.000000Z\",\n    \"updated_at\": \"2026-02-15T20:21:46.000000Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"logout"
+							]
+						},
+						"description": "Revoke current access token"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Inventory",
+			"item": [
+				{
+					"name": "List Inventory (Stocks)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "3|ElgpaK2kHXhL5VdIuMvy4C7YwpQsBLmJtZXnfkd525bbbcf7",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/inventory?perPage=15&page=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory"
+							],
+							"query": [
+								{
+									"key": "perPage",
+									"value": "15"
+								},
+								{
+									"key": "warehouse_id",
+									"value": "3",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "LASER",
+									"disabled": true
+								},
+								{
+									"key": "price_min",
+									"value": "1000",
+									"disabled": true
+								},
+								{
+									"key": "price_max",
+									"value": "1000",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1"
+								}
+							]
+						},
+						"description": "Paginated list with filters: warehouse_id, name, price_min, price_max"
+					},
+					"response": [
+						{
+							"name": "List Inventory (Stocks)",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/inventory?perPage=15&page=1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"inventory"
+									],
+									"query": [
+										{
+											"key": "perPage",
+											"value": "15"
+										},
+										{
+											"key": "warehouse_id",
+											"value": "3",
+											"disabled": true
+										},
+										{
+											"key": "search",
+											"value": "LASER",
+											"disabled": true
+										},
+										{
+											"key": "price_min",
+											"value": "1000",
+											"disabled": true
+										},
+										{
+											"key": "price_max",
+											"value": "1000",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.6"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 15 Feb 2026 20:45:07 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [
+								{
+									"expires": "Invalid Date",
+									"domain": "",
+									"path": ""
+								}
+							],
+							"body": "{\n    \"data\": [\n        {\n            \"id\": 18,\n            \"warehouse_id\": 3,\n            \"inventory_item_id\": 6,\n            \"on_hand_quantity\": 11,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 3,\n                \"name\": \"مخزن الجيزة\",\n                \"location\": \"الجيزة - الشيخ زايد\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 6,\n                \"name\": \"طابعة ليزر\",\n                \"sku\": \"PRT-LASER-001\",\n                \"description\": \"طابعة ليزر أسود وأبيض\",\n                \"price\": 2000,\n                \"low_stock_threshold\": 3,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 17,\n            \"warehouse_id\": 3,\n            \"inventory_item_id\": 5,\n            \"on_hand_quantity\": 28,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 3,\n                \"name\": \"مخزن الجيزة\",\n                \"location\": \"الجيزة - الشيخ زايد\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 5,\n                \"name\": \"شاشة 24 بوصة\",\n                \"sku\": \"MON-24-001\",\n                \"description\": \"شاشة LCD 24 بوصة\",\n                \"price\": 3500,\n                \"low_stock_threshold\": 10,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 16,\n            \"warehouse_id\": 3,\n            \"inventory_item_id\": 4,\n            \"on_hand_quantity\": 24,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 3,\n                \"name\": \"مخزن الجيزة\",\n                \"location\": \"الجيزة - الشيخ زايد\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 4,\n                \"name\": \"كيبورد عربي\",\n                \"sku\": \"KEY-001\",\n                \"description\": \"كيبورد عربي إنجليزي\",\n                \"price\": 250,\n                \"low_stock_threshold\": 15,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 15,\n            \"warehouse_id\": 3,\n            \"inventory_item_id\": 3,\n            \"on_hand_quantity\": 43,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 3,\n                \"name\": \"مخزن الجيزة\",\n                \"location\": \"الجيزة - الشيخ زايد\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 3,\n                \"name\": \"ماوس لاسلكي\",\n                \"sku\": \"MOU-001\",\n                \"description\": \"ماوس لاسلكي USB\",\n                \"price\": 150,\n                \"low_stock_threshold\": 20,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 14,\n            \"warehouse_id\": 3,\n            \"inventory_item_id\": 2,\n            \"on_hand_quantity\": 68,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 3,\n                \"name\": \"مخزن الجيزة\",\n                \"location\": \"الجيزة - الشيخ زايد\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 2,\n                \"name\": \"لابتوب Dell\",\n                \"sku\": \"LAP-DELL-001\",\n                \"description\": \"لابتوب Dell للأعمال\",\n                \"price\": 12000,\n                \"low_stock_threshold\": 5,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 13,\n            \"warehouse_id\": 3,\n            \"inventory_item_id\": 1,\n            \"on_hand_quantity\": 38,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 3,\n                \"name\": \"مخزن الجيزة\",\n                \"location\": \"الجيزة - الشيخ زايد\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 1,\n                \"name\": \"لابتوب HP\",\n                \"sku\": \"LAP-HP-001\",\n                \"description\": \"لابتوب HP لمعالجة الأعمال\",\n                \"price\": 15000,\n                \"low_stock_threshold\": 5,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 12,\n            \"warehouse_id\": 2,\n            \"inventory_item_id\": 6,\n            \"on_hand_quantity\": 19,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 2,\n                \"name\": \"مخزن الإسكندرية\",\n                \"location\": \"الإسكندرية - سموحة\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 6,\n                \"name\": \"طابعة ليزر\",\n                \"sku\": \"PRT-LASER-001\",\n                \"description\": \"طابعة ليزر أسود وأبيض\",\n                \"price\": 2000,\n                \"low_stock_threshold\": 3,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 11,\n            \"warehouse_id\": 2,\n            \"inventory_item_id\": 5,\n            \"on_hand_quantity\": 19,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 2,\n                \"name\": \"مخزن الإسكندرية\",\n                \"location\": \"الإسكندرية - سموحة\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 5,\n                \"name\": \"شاشة 24 بوصة\",\n                \"sku\": \"MON-24-001\",\n                \"description\": \"شاشة LCD 24 بوصة\",\n                \"price\": 3500,\n                \"low_stock_threshold\": 10,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 10,\n            \"warehouse_id\": 2,\n            \"inventory_item_id\": 4,\n            \"on_hand_quantity\": 16,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 2,\n                \"name\": \"مخزن الإسكندرية\",\n                \"location\": \"الإسكندرية - سموحة\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 4,\n                \"name\": \"كيبورد عربي\",\n                \"sku\": \"KEY-001\",\n                \"description\": \"كيبورد عربي إنجليزي\",\n                \"price\": 250,\n                \"low_stock_threshold\": 15,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 9,\n            \"warehouse_id\": 2,\n            \"inventory_item_id\": 3,\n            \"on_hand_quantity\": 50,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 2,\n                \"name\": \"مخزن الإسكندرية\",\n                \"location\": \"الإسكندرية - سموحة\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 3,\n                \"name\": \"ماوس لاسلكي\",\n                \"sku\": \"MOU-001\",\n                \"description\": \"ماوس لاسلكي USB\",\n                \"price\": 150,\n                \"low_stock_threshold\": 20,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 8,\n            \"warehouse_id\": 2,\n            \"inventory_item_id\": 2,\n            \"on_hand_quantity\": 85,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 2,\n                \"name\": \"مخزن الإسكندرية\",\n                \"location\": \"الإسكندرية - سموحة\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 2,\n                \"name\": \"لابتوب Dell\",\n                \"sku\": \"LAP-DELL-001\",\n                \"description\": \"لابتوب Dell للأعمال\",\n                \"price\": 12000,\n                \"low_stock_threshold\": 5,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 7,\n            \"warehouse_id\": 2,\n            \"inventory_item_id\": 1,\n            \"on_hand_quantity\": 32,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 2,\n                \"name\": \"مخزن الإسكندرية\",\n                \"location\": \"الإسكندرية - سموحة\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 1,\n                \"name\": \"لابتوب HP\",\n                \"sku\": \"LAP-HP-001\",\n                \"description\": \"لابتوب HP لمعالجة الأعمال\",\n                \"price\": 15000,\n                \"low_stock_threshold\": 5,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 6,\n            \"warehouse_id\": 1,\n            \"inventory_item_id\": 6,\n            \"on_hand_quantity\": 32,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 1,\n                \"name\": \"مخزن القاهرة الرئيسي\",\n                \"location\": \"القاهرة - مدينة نصر\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 6,\n                \"name\": \"طابعة ليزر\",\n                \"sku\": \"PRT-LASER-001\",\n                \"description\": \"طابعة ليزر أسود وأبيض\",\n                \"price\": 2000,\n                \"low_stock_threshold\": 3,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 5,\n            \"warehouse_id\": 1,\n            \"inventory_item_id\": 5,\n            \"on_hand_quantity\": 75,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 1,\n                \"name\": \"مخزن القاهرة الرئيسي\",\n                \"location\": \"القاهرة - مدينة نصر\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 5,\n                \"name\": \"شاشة 24 بوصة\",\n                \"sku\": \"MON-24-001\",\n                \"description\": \"شاشة LCD 24 بوصة\",\n                \"price\": 3500,\n                \"low_stock_threshold\": 10,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 4,\n            \"warehouse_id\": 1,\n            \"inventory_item_id\": 4,\n            \"on_hand_quantity\": 14,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"warehouse\": {\n                \"id\": 1,\n                \"name\": \"مخزن القاهرة الرئيسي\",\n                \"location\": \"القاهرة - مدينة نصر\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"inventory_item\": {\n                \"id\": 4,\n                \"name\": \"كيبورد عربي\",\n                \"sku\": \"KEY-001\",\n                \"description\": \"كيبورد عربي إنجليزي\",\n                \"price\": 250,\n                \"low_stock_threshold\": 15,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        }\n    ],\n    \"meta\": {\n        \"current_page\": 1,\n        \"last_page\": 2,\n        \"per_page\": 15,\n        \"total\": 18\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Inventory Items",
+			"item": [
+				{
+					"name": "List Inventory Items",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "1|wZQONnvx5gcZ26ygSODu7HkaNaVHVYiuRxea16wNbac9dc89",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/inventory-items?page=1&perPage=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"inventory-items"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "name",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "price_min",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "price_max",
+									"value": "",
+									"disabled": true
+								},
+								{
+									"key": "perPage",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Paginated list with search by name or price range"
+					},
+					"response": [
+						{
+							"name": "List Inventory Items",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/inventory-items?page=1&perPage=10",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"inventory-items"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "name",
+											"value": "",
+											"disabled": true
+										},
+										{
+											"key": "price_min",
+											"value": "",
+											"disabled": true
+										},
+										{
+											"key": "price_max",
+											"value": "",
+											"disabled": true
+										},
+										{
+											"key": "perPage",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.6"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 15 Feb 2026 20:46:44 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": [\n        {\n            \"id\": 6,\n            \"name\": \"طابعة ليزر\",\n            \"sku\": \"PRT-LASER-001\",\n            \"description\": \"طابعة ليزر أسود وأبيض\",\n            \"price\": 2000,\n            \"low_stock_threshold\": 3,\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 5,\n            \"name\": \"شاشة 24 بوصة\",\n            \"sku\": \"MON-24-001\",\n            \"description\": \"شاشة LCD 24 بوصة\",\n            \"price\": 3500,\n            \"low_stock_threshold\": 10,\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 4,\n            \"name\": \"كيبورد عربي\",\n            \"sku\": \"KEY-001\",\n            \"description\": \"كيبورد عربي إنجليزي\",\n            \"price\": 250,\n            \"low_stock_threshold\": 15,\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 3,\n            \"name\": \"ماوس لاسلكي\",\n            \"sku\": \"MOU-001\",\n            \"description\": \"ماوس لاسلكي USB\",\n            \"price\": 150,\n            \"low_stock_threshold\": 20,\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 2,\n            \"name\": \"لابتوب Dell\",\n            \"sku\": \"LAP-DELL-001\",\n            \"description\": \"لابتوب Dell للأعمال\",\n            \"price\": 12000,\n            \"low_stock_threshold\": 5,\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"لابتوب HP\",\n            \"sku\": \"LAP-HP-001\",\n            \"description\": \"لابتوب HP لمعالجة الأعمال\",\n            \"price\": 15000,\n            \"low_stock_threshold\": 5,\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        }\n    ],\n    \"meta\": {\n        \"current_page\": 1,\n        \"last_page\": 1,\n        \"per_page\": 10,\n        \"total\": 6\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Warehouses",
+			"item": [
+				{
+					"name": "List Warehouses",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "1|wZQONnvx5gcZ26ygSODu7HkaNaVHVYiuRxea16wNbac9dc89",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/warehouses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"warehouses"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "List Warehouses",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/warehouses",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"warehouses"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.6"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 15 Feb 2026 20:46:51 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [
+								{
+									"expires": "Invalid Date",
+									"domain": "",
+									"path": ""
+								}
+							],
+							"body": "{\n    \"data\": [\n        {\n            \"id\": 3,\n            \"name\": \"مخزن الجيزة\",\n            \"location\": \"الجيزة - الشيخ زايد\",\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 2,\n            \"name\": \"مخزن الإسكندرية\",\n            \"location\": \"الإسكندرية - سموحة\",\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 1,\n            \"name\": \"مخزن القاهرة الرئيسي\",\n            \"location\": \"القاهرة - مدينة نصر\",\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        }\n    ],\n    \"meta\": {\n        \"current_page\": 1,\n        \"last_page\": 1,\n        \"per_page\": 15,\n        \"total\": 3\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Warehouse Inventory",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "3|ElgpaK2kHXhL5VdIuMvy4C7YwpQsBLmJtZXnfkd525bbbcf7",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/warehouses/1/inventory",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"warehouses",
+								"1",
+								"inventory"
+							]
+						},
+						"description": "Cached inventory for warehouse. Replace 1 with warehouse ID."
+					},
+					"response": [
+						{
+							"name": "Get Warehouse Inventory",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/warehouses/1/inventory",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"warehouses",
+										"1",
+										"inventory"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.6"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 15 Feb 2026 20:47:42 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [
+								{
+									"expires": "Invalid Date",
+									"domain": "",
+									"path": ""
+								}
+							],
+							"body": "{\n    \"data\": [\n        {\n            \"id\": 1,\n            \"warehouse_id\": 1,\n            \"inventory_item_id\": 1,\n            \"on_hand_quantity\": 59,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"inventory_item\": {\n                \"id\": 1,\n                \"name\": \"لابتوب HP\",\n                \"sku\": \"LAP-HP-001\",\n                \"description\": \"لابتوب HP لمعالجة الأعمال\",\n                \"price\": 15000,\n                \"low_stock_threshold\": 5,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 2,\n            \"warehouse_id\": 1,\n            \"inventory_item_id\": 2,\n            \"on_hand_quantity\": 58,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"inventory_item\": {\n                \"id\": 2,\n                \"name\": \"لابتوب Dell\",\n                \"sku\": \"LAP-DELL-001\",\n                \"description\": \"لابتوب Dell للأعمال\",\n                \"price\": 12000,\n                \"low_stock_threshold\": 5,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 3,\n            \"warehouse_id\": 1,\n            \"inventory_item_id\": 3,\n            \"on_hand_quantity\": 79,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"inventory_item\": {\n                \"id\": 3,\n                \"name\": \"ماوس لاسلكي\",\n                \"sku\": \"MOU-001\",\n                \"description\": \"ماوس لاسلكي USB\",\n                \"price\": 150,\n                \"low_stock_threshold\": 20,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 4,\n            \"warehouse_id\": 1,\n            \"inventory_item_id\": 4,\n            \"on_hand_quantity\": 14,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"inventory_item\": {\n                \"id\": 4,\n                \"name\": \"كيبورد عربي\",\n                \"sku\": \"KEY-001\",\n                \"description\": \"كيبورد عربي إنجليزي\",\n                \"price\": 250,\n                \"low_stock_threshold\": 15,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 5,\n            \"warehouse_id\": 1,\n            \"inventory_item_id\": 5,\n            \"on_hand_quantity\": 75,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"inventory_item\": {\n                \"id\": 5,\n                \"name\": \"شاشة 24 بوصة\",\n                \"sku\": \"MON-24-001\",\n                \"description\": \"شاشة LCD 24 بوصة\",\n                \"price\": 3500,\n                \"low_stock_threshold\": 10,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        {\n            \"id\": 6,\n            \"warehouse_id\": 1,\n            \"inventory_item_id\": 6,\n            \"on_hand_quantity\": 32,\n            \"reserved_quantity\": 0,\n            \"transferred_quantity\": 0,\n            \"inventory_item\": {\n                \"id\": 6,\n                \"name\": \"طابعة ليزر\",\n                \"sku\": \"PRT-LASER-001\",\n                \"description\": \"طابعة ليزر أسود وأبيض\",\n                \"price\": 2000,\n                \"low_stock_threshold\": 3,\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        }\n    ],\n    \"warehouse\": {\n        \"id\": 1,\n        \"name\": \"مخزن القاهرة الرئيسي\",\n        \"location\": \"القاهرة - مدينة نصر\",\n        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n        \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Stocks",
+			"item": [
+				{
+					"name": "Update Stock",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "1|wZQONnvx5gcZ26ygSODu7HkaNaVHVYiuRxea16wNbac9dc89",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"on_hand_quantity\": 50\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/stocks/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"stocks",
+								"1"
+							]
+						},
+						"description": "Update stock quantities. Replace 1 with stock ID."
+					},
+					"response": [
+						{
+							"name": "Update Stock",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"on_hand_quantity\": 50\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/stocks/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"stocks",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "",
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8000"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/8.3.6"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "no-cache, private"
+								},
+								{
+									"key": "Date",
+									"value": "Sun, 15 Feb 2026 20:49:46 GMT"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								}
+							],
+							"cookie": [
+								{
+									"expires": "Invalid Date",
+									"domain": "",
+									"path": ""
+								}
+							],
+							"body": "{\n    \"message\": \"Stock updated successfully.\",\n    \"data\": {\n        \"id\": 1,\n        \"warehouse_id\": 1,\n        \"inventory_item_id\": 1,\n        \"on_hand_quantity\": 50,\n        \"reserved_quantity\": 0,\n        \"transferred_quantity\": 0,\n        \"warehouse\": {\n            \"id\": 1,\n            \"name\": \"مخزن القاهرة الرئيسي\",\n            \"location\": \"القاهرة - مدينة نصر\",\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        \"inventory_item\": {\n            \"id\": 1,\n            \"name\": \"لابتوب HP\",\n            \"sku\": \"LAP-HP-001\",\n            \"description\": \"لابتوب HP لمعالجة الأعمال\",\n            \"price\": 15000,\n            \"low_stock_threshold\": 5,\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n        \"updated_at\": \"2026-02-15T20:49:46+00:00\"\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Stock Transfers",
+			"item": [
+				{
+					"name": "Stock Transfers",
+					"item": [
+						{
+							"name": "List Stock Transfers",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "3|ElgpaK2kHXhL5VdIuMvy4C7YwpQsBLmJtZXnfkd525bbbcf7",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/stock-transfers?per_page=15&page=1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"stock-transfers"
+									],
+									"query": [
+										{
+											"key": "per_page",
+											"value": "15"
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "status",
+											"value": "",
+											"description": "Open|Transferred|Completed|Cancelled",
+											"disabled": true
+										},
+										{
+											"key": "source_warehouse_id",
+											"value": "",
+											"disabled": true
+										},
+										{
+											"key": "destination_warehouse_id",
+											"value": "",
+											"disabled": true
+										}
+									]
+								},
+								"description": "Paginated list. Filters: status, source_warehouse_id, destination_warehouse_id"
+							},
+							"response": [
+								{
+									"name": "List Stock Transfers",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/api/stock-transfers?per_page=15&page=1",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"stock-transfers"
+											],
+											"query": [
+												{
+													"key": "per_page",
+													"value": "15"
+												},
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "status",
+													"value": "",
+													"description": "Open|Transferred|Completed|Cancelled",
+													"disabled": true
+												},
+												{
+													"key": "source_warehouse_id",
+													"value": "",
+													"disabled": true
+												},
+												{
+													"key": "destination_warehouse_id",
+													"value": "",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "",
+									"header": [
+										{
+											"key": "Host",
+											"value": "127.0.0.1:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.6"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 15 Feb 2026 21:22:03 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [
+										{
+											"expires": "Invalid Date",
+											"domain": "",
+											"path": ""
+										}
+									],
+									"body": "{\n    \"data\": [\n        {\n            \"id\": 7,\n            \"source_warehouse_id\": 1,\n            \"destination_warehouse_id\": 2,\n            \"sender_id\": 1,\n            \"receiver_id\": 1,\n            \"open_date\": null,\n            \"transferred_date\": null,\n            \"completed_date\": \"2026-02-15T21:16:11+00:00\",\n            \"status\": \"Completed\",\n            \"notes\": \"Transfer between warehouses\",\n            \"source_warehouse\": {\n                \"id\": 1,\n                \"name\": \"مخزن القاهرة الرئيسي\",\n                \"location\": \"القاهرة - مدينة نصر\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"destination_warehouse\": {\n                \"id\": 2,\n                \"name\": \"مخزن الإسكندرية\",\n                \"location\": \"الإسكندرية - سموحة\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"sender\": {\n                \"id\": 1,\n                \"name\": \"Test User\",\n                \"email\": \"test@example.com\",\n                \"email_verified_at\": \"2026-02-15T20:21:46.000000Z\",\n                \"created_at\": \"2026-02-15T20:21:46.000000Z\",\n                \"updated_at\": \"2026-02-15T20:21:46.000000Z\"\n            },\n            \"receiver\": {\n                \"id\": 1,\n                \"name\": \"Test User\",\n                \"email\": \"test@example.com\",\n                \"email_verified_at\": \"2026-02-15T20:21:46.000000Z\",\n                \"created_at\": \"2026-02-15T20:21:46.000000Z\",\n                \"updated_at\": \"2026-02-15T20:21:46.000000Z\"\n            },\n            \"items\": [\n                {\n                    \"id\": 9,\n                    \"stock_transfer_id\": 7,\n                    \"inventory_item_id\": 1,\n                    \"quantity\": 9,\n                    \"current_on_hand_quantity\": 9,\n                    \"inventory_item\": {\n                        \"id\": 1,\n                        \"name\": \"لابتوب HP\",\n                        \"sku\": \"LAP-HP-001\",\n                        \"description\": \"لابتوب HP لمعالجة الأعمال\",\n                        \"price\": 15000,\n                        \"low_stock_threshold\": 5,\n                        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                        \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                    }\n                },\n                {\n                    \"id\": 10,\n                    \"stock_transfer_id\": 7,\n                    \"inventory_item_id\": 2,\n                    \"quantity\": 5,\n                    \"current_on_hand_quantity\": 58,\n                    \"inventory_item\": {\n                        \"id\": 2,\n                        \"name\": \"لابتوب Dell\",\n                        \"sku\": \"LAP-DELL-001\",\n                        \"description\": \"لابتوب Dell للأعمال\",\n                        \"price\": 12000,\n                        \"low_stock_threshold\": 5,\n                        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                        \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                    }\n                }\n            ],\n            \"created_at\": \"2026-02-15T21:10:26+00:00\",\n            \"updated_at\": \"2026-02-15T21:16:11+00:00\"\n        },\n        {\n            \"id\": 6,\n            \"source_warehouse_id\": 1,\n            \"destination_warehouse_id\": 2,\n            \"sender_id\": null,\n            \"receiver_id\": null,\n            \"open_date\": null,\n            \"transferred_date\": null,\n            \"completed_date\": null,\n            \"status\": \"Open\",\n            \"notes\": \"Transfer between warehouses\",\n            \"source_warehouse\": {\n                \"id\": 1,\n                \"name\": \"مخزن القاهرة الرئيسي\",\n                \"location\": \"القاهرة - مدينة نصر\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"destination_warehouse\": {\n                \"id\": 2,\n                \"name\": \"مخزن الإسكندرية\",\n                \"location\": \"الإسكندرية - سموحة\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"sender\": null,\n            \"receiver\": null,\n            \"items\": [\n                {\n                    \"id\": 7,\n                    \"stock_transfer_id\": 6,\n                    \"inventory_item_id\": 1,\n                    \"quantity\": 9,\n                    \"current_on_hand_quantity\": 9,\n                    \"inventory_item\": {\n                        \"id\": 1,\n                        \"name\": \"لابتوب HP\",\n                        \"sku\": \"LAP-HP-001\",\n                        \"description\": \"لابتوب HP لمعالجة الأعمال\",\n                        \"price\": 15000,\n                        \"low_stock_threshold\": 5,\n                        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                        \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                    }\n                },\n                {\n                    \"id\": 8,\n                    \"stock_transfer_id\": 6,\n                    \"inventory_item_id\": 2,\n                    \"quantity\": 5,\n                    \"current_on_hand_quantity\": 58,\n                    \"inventory_item\": {\n                        \"id\": 2,\n                        \"name\": \"لابتوب Dell\",\n                        \"sku\": \"LAP-DELL-001\",\n                        \"description\": \"لابتوب Dell للأعمال\",\n                        \"price\": 12000,\n                        \"low_stock_threshold\": 5,\n                        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                        \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                    }\n                }\n            ],\n            \"created_at\": \"2026-02-15T21:09:06+00:00\",\n            \"updated_at\": \"2026-02-15T21:09:06+00:00\"\n        },\n        {\n            \"id\": 5,\n            \"source_warehouse_id\": 1,\n            \"destination_warehouse_id\": 2,\n            \"sender_id\": null,\n            \"receiver_id\": null,\n            \"open_date\": null,\n            \"transferred_date\": null,\n            \"completed_date\": null,\n            \"status\": \"Open\",\n            \"notes\": \"Transfer between warehouses\",\n            \"source_warehouse\": {\n                \"id\": 1,\n                \"name\": \"مخزن القاهرة الرئيسي\",\n                \"location\": \"القاهرة - مدينة نصر\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"destination_warehouse\": {\n                \"id\": 2,\n                \"name\": \"مخزن الإسكندرية\",\n                \"location\": \"الإسكندرية - سموحة\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"sender\": null,\n            \"receiver\": null,\n            \"items\": [\n                {\n                    \"id\": 5,\n                    \"stock_transfer_id\": 5,\n                    \"inventory_item_id\": 1,\n                    \"quantity\": 9,\n                    \"current_on_hand_quantity\": 9,\n                    \"inventory_item\": {\n                        \"id\": 1,\n                        \"name\": \"لابتوب HP\",\n                        \"sku\": \"LAP-HP-001\",\n                        \"description\": \"لابتوب HP لمعالجة الأعمال\",\n                        \"price\": 15000,\n                        \"low_stock_threshold\": 5,\n                        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                        \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                    }\n                },\n                {\n                    \"id\": 6,\n                    \"stock_transfer_id\": 5,\n                    \"inventory_item_id\": 2,\n                    \"quantity\": 5,\n                    \"current_on_hand_quantity\": 58,\n                    \"inventory_item\": {\n                        \"id\": 2,\n                        \"name\": \"لابتوب Dell\",\n                        \"sku\": \"LAP-DELL-001\",\n                        \"description\": \"لابتوب Dell للأعمال\",\n                        \"price\": 12000,\n                        \"low_stock_threshold\": 5,\n                        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                        \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                    }\n                }\n            ],\n            \"created_at\": \"2026-02-15T21:05:56+00:00\",\n            \"updated_at\": \"2026-02-15T21:05:56+00:00\"\n        },\n        {\n            \"id\": 2,\n            \"source_warehouse_id\": 1,\n            \"destination_warehouse_id\": 2,\n            \"sender_id\": null,\n            \"receiver_id\": null,\n            \"open_date\": \"2026-02-15T21:00:36+00:00\",\n            \"transferred_date\": null,\n            \"completed_date\": null,\n            \"status\": \"Open\",\n            \"notes\": \"Transfer between warehouses\",\n            \"source_warehouse\": {\n                \"id\": 1,\n                \"name\": \"مخزن القاهرة الرئيسي\",\n                \"location\": \"القاهرة - مدينة نصر\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"destination_warehouse\": {\n                \"id\": 2,\n                \"name\": \"مخزن الإسكندرية\",\n                \"location\": \"الإسكندرية - سموحة\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"sender\": null,\n            \"receiver\": null,\n            \"items\": [\n                {\n                    \"id\": 3,\n                    \"stock_transfer_id\": 2,\n                    \"inventory_item_id\": 1,\n                    \"quantity\": 9,\n                    \"current_on_hand_quantity\": 9,\n                    \"inventory_item\": {\n                        \"id\": 1,\n                        \"name\": \"لابتوب HP\",\n                        \"sku\": \"LAP-HP-001\",\n                        \"description\": \"لابتوب HP لمعالجة الأعمال\",\n                        \"price\": 15000,\n                        \"low_stock_threshold\": 5,\n                        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                        \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                    }\n                },\n                {\n                    \"id\": 4,\n                    \"stock_transfer_id\": 2,\n                    \"inventory_item_id\": 2,\n                    \"quantity\": 5,\n                    \"current_on_hand_quantity\": 58,\n                    \"inventory_item\": {\n                        \"id\": 2,\n                        \"name\": \"لابتوب Dell\",\n                        \"sku\": \"LAP-DELL-001\",\n                        \"description\": \"لابتوب Dell للأعمال\",\n                        \"price\": 12000,\n                        \"low_stock_threshold\": 5,\n                        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                        \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                    }\n                }\n            ],\n            \"created_at\": \"2026-02-15T21:00:36+00:00\",\n            \"updated_at\": \"2026-02-15T21:00:36+00:00\"\n        },\n        {\n            \"id\": 1,\n            \"source_warehouse_id\": 1,\n            \"destination_warehouse_id\": 2,\n            \"sender_id\": null,\n            \"receiver_id\": null,\n            \"open_date\": \"2026-02-15T20:59:02+00:00\",\n            \"transferred_date\": null,\n            \"completed_date\": null,\n            \"status\": \"Open\",\n            \"notes\": \"Transfer between warehouses\",\n            \"source_warehouse\": {\n                \"id\": 1,\n                \"name\": \"مخزن القاهرة الرئيسي\",\n                \"location\": \"القاهرة - مدينة نصر\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"destination_warehouse\": {\n                \"id\": 2,\n                \"name\": \"مخزن الإسكندرية\",\n                \"location\": \"الإسكندرية - سموحة\",\n                \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n            },\n            \"sender\": null,\n            \"receiver\": null,\n            \"items\": [\n                {\n                    \"id\": 1,\n                    \"stock_transfer_id\": 1,\n                    \"inventory_item_id\": 1,\n                    \"quantity\": 9,\n                    \"current_on_hand_quantity\": 9,\n                    \"inventory_item\": {\n                        \"id\": 1,\n                        \"name\": \"لابتوب HP\",\n                        \"sku\": \"LAP-HP-001\",\n                        \"description\": \"لابتوب HP لمعالجة الأعمال\",\n                        \"price\": 15000,\n                        \"low_stock_threshold\": 5,\n                        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                        \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                    }\n                },\n                {\n                    \"id\": 2,\n                    \"stock_transfer_id\": 1,\n                    \"inventory_item_id\": 2,\n                    \"quantity\": 5,\n                    \"current_on_hand_quantity\": 58,\n                    \"inventory_item\": {\n                        \"id\": 2,\n                        \"name\": \"لابتوب Dell\",\n                        \"sku\": \"LAP-DELL-001\",\n                        \"description\": \"لابتوب Dell للأعمال\",\n                        \"price\": 12000,\n                        \"low_stock_threshold\": 5,\n                        \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                        \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                    }\n                }\n            ],\n            \"created_at\": \"2026-02-15T20:59:02+00:00\",\n            \"updated_at\": \"2026-02-15T20:59:02+00:00\"\n        }\n    ],\n    \"meta\": {\n        \"current_page\": 1,\n        \"last_page\": 1,\n        \"per_page\": 15,\n        \"total\": 5\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Create Stock Transfer",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"if (pm.response.code === 201) {",
+											"    const json = pm.response.json();",
+											"    if (json.data && json.data.id) {",
+											"        pm.collectionVariables.set('stock_transfer_id', json.data.id);",
+											"    }",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "3|ElgpaK2kHXhL5VdIuMvy4C7YwpQsBLmJtZXnfkd525bbbcf7",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"source_warehouse_id\": 1,\n    \"destination_warehouse_id\": 2,\n    \"notes\": \"Transfer between warehouses\",\n    \"items\": [\n        {\"inventory_item_id\": 1, \"quantity\": 9},\n        {\"inventory_item_id\": 2, \"quantity\": 5}\n    ]\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/stock-transfers",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"stock-transfers"
+									]
+								},
+								"description": "sender_id يأتي من المستخدم المسجل تلقائياً"
+							},
+							"response": [
+								{
+									"name": "Insufficient quantity",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"source_warehouse_id\": 1,\n    \"destination_warehouse_id\": 2,\n    \"notes\": \"Transfer between warehouses\",\n    \"items\": [\n        {\"inventory_item_id\": 1, \"quantity\": 10},\n        {\"inventory_item_id\": 2, \"quantity\": 5}\n    ]\n}"
+										},
+										"url": {
+											"raw": "{{base_url}}/api/stock-transfers",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"stock-transfers"
+											]
+										}
+									},
+									"status": "Unprocessable Content",
+									"code": 422,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "Host",
+											"value": "127.0.0.1:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.6"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 15 Feb 2026 20:51:37 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Insufficient quantity for item #1. Available: 0.\",\n    \"errors\": {\n        \"items.0.quantity\": [\n            \"Insufficient quantity for item #1. Available: 0.\"\n        ]\n    }\n}"
+								},
+								{
+									"name": "Insufficient Quantity",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"source_warehouse_id\": 1,\n    \"destination_warehouse_id\": 2,\n    \"notes\": \"Transfer between warehouses\",\n    \"items\": [\n        {\"inventory_item_id\": 1, \"quantity\": 10},\n        {\"inventory_item_id\": 2, \"quantity\": 5}\n    ]\n}"
+										},
+										"url": {
+											"raw": "{{base_url}}/api/stock-transfers",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"stock-transfers"
+											]
+										}
+									},
+									"status": "Unprocessable Content",
+									"code": 422,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "Host",
+											"value": "127.0.0.1:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.6"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 15 Feb 2026 21:00:41 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Insufficient quantity for item 1\"\n}"
+								},
+								{
+									"name": "Create Stock Transfer",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"source_warehouse_id\": 1,\n    \"destination_warehouse_id\": 2,\n    \"notes\": \"Transfer between warehouses\",\n    \"items\": [\n        {\"inventory_item_id\": 1, \"quantity\": 9},\n        {\"inventory_item_id\": 2, \"quantity\": 5}\n    ]\n}"
+										},
+										"url": {
+											"raw": "{{base_url}}/api/stock-transfers",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"stock-transfers"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "",
+									"header": [
+										{
+											"key": "Host",
+											"value": "127.0.0.1:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.6"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 15 Feb 2026 21:10:26 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [
+										{
+											"expires": "Invalid Date",
+											"domain": "",
+											"path": ""
+										}
+									],
+									"body": "{\n    \"message\": \"Transfer created successfully.\",\n    \"data\": {\n        \"id\": 7,\n        \"source_warehouse_id\": 1,\n        \"destination_warehouse_id\": 2,\n        \"sender_id\": 1,\n        \"receiver_id\": null,\n        \"open_date\": null,\n        \"transferred_date\": null,\n        \"completed_date\": null,\n        \"status\": null,\n        \"notes\": \"Transfer between warehouses\",\n        \"source_warehouse\": {\n            \"id\": 1,\n            \"name\": \"مخزن القاهرة الرئيسي\",\n            \"location\": \"القاهرة - مدينة نصر\",\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        \"destination_warehouse\": {\n            \"id\": 2,\n            \"name\": \"مخزن الإسكندرية\",\n            \"location\": \"الإسكندرية - سموحة\",\n            \"created_at\": \"2026-02-15T20:27:14+00:00\",\n            \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n        },\n        \"sender\": {\n            \"id\": 1,\n            \"name\": \"Test User\",\n            \"email\": \"test@example.com\",\n            \"email_verified_at\": \"2026-02-15T20:21:46.000000Z\",\n            \"created_at\": \"2026-02-15T20:21:46.000000Z\",\n            \"updated_at\": \"2026-02-15T20:21:46.000000Z\"\n        },\n        \"receiver\": null,\n        \"items\": [\n            {\n                \"id\": 9,\n                \"stock_transfer_id\": 7,\n                \"inventory_item_id\": 1,\n                \"quantity\": 9,\n                \"current_on_hand_quantity\": 9,\n                \"inventory_item\": {\n                    \"id\": 1,\n                    \"name\": \"لابتوب HP\",\n                    \"sku\": \"LAP-HP-001\",\n                    \"description\": \"لابتوب HP لمعالجة الأعمال\",\n                    \"price\": 15000,\n                    \"low_stock_threshold\": 5,\n                    \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                    \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                }\n            },\n            {\n                \"id\": 10,\n                \"stock_transfer_id\": 7,\n                \"inventory_item_id\": 2,\n                \"quantity\": 5,\n                \"current_on_hand_quantity\": 58,\n                \"inventory_item\": {\n                    \"id\": 2,\n                    \"name\": \"لابتوب Dell\",\n                    \"sku\": \"LAP-DELL-001\",\n                    \"description\": \"لابتوب Dell للأعمال\",\n                    \"price\": 12000,\n                    \"low_stock_threshold\": 5,\n                    \"created_at\": \"2026-02-15T20:27:14+00:00\",\n                    \"updated_at\": \"2026-02-15T20:27:14+00:00\"\n                }\n            }\n        ],\n        \"created_at\": \"2026-02-15T21:10:26+00:00\",\n        \"updated_at\": \"2026-02-15T21:10:26+00:00\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Show Stock Transfer",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "3|ElgpaK2kHXhL5VdIuMvy4C7YwpQsBLmJtZXnfkd525bbbcf7",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/stock-transfers/1",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"stock-transfers",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change Transfer Status",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "3|ElgpaK2kHXhL5VdIuMvy4C7YwpQsBLmJtZXnfkd525bbbcf7",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"__comment\":\"status may be in Open,Transferred,Completed,Cancelled\",\n    \"status\": \"Completed\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/stock-transfers/7/status",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"stock-transfers",
+										"7",
+										"status"
+									]
+								},
+								"description": "Status: Open, Transferred, Completed, Cancelled"
+							},
+							"response": [
+								{
+									"name": "change to transferred",
+									"originalRequest": {
+										"method": "PATCH",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"__comment\":\"status may be in Open,Transferred,Completed,Cancelled\",\n    \"status\": \"Transferred\"\n}"
+										},
+										"url": {
+											"raw": "{{base_url}}/api/stock-transfers/7/status",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"stock-transfers",
+												"7",
+												"status"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "Host",
+											"value": "127.0.0.1:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.6"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 15 Feb 2026 21:12:47 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Transfer status updated successfully.\",\n    \"data\": {\n        \"id\": 7,\n        \"source_warehouse_id\": 1,\n        \"destination_warehouse_id\": 2,\n        \"sender_id\": 1,\n        \"receiver_id\": null,\n        \"open_date\": null,\n        \"transferred_date\": null,\n        \"completed_date\": null,\n        \"status\": \"Transferred\",\n        \"notes\": \"Transfer between warehouses\",\n        \"items\": [\n            {\n                \"id\": 9,\n                \"stock_transfer_id\": 7,\n                \"inventory_item_id\": 1,\n                \"quantity\": 9,\n                \"current_on_hand_quantity\": 9\n            },\n            {\n                \"id\": 10,\n                \"stock_transfer_id\": 7,\n                \"inventory_item_id\": 2,\n                \"quantity\": 5,\n                \"current_on_hand_quantity\": 58\n            }\n        ],\n        \"created_at\": \"2026-02-15T21:10:26+00:00\",\n        \"updated_at\": \"2026-02-15T21:12:47+00:00\"\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Delete Stock Transfer",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "3|ElgpaK2kHXhL5VdIuMvy4C7YwpQsBLmJtZXnfkd525bbbcf7",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/stock-transfers/7",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"stock-transfers",
+										"7"
+									]
+								},
+								"description": "فقط للنقل بحالة Open"
+							},
+							"response": [
+								{
+									"name": "validation",
+									"originalRequest": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/api/stock-transfers/7",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"stock-transfers",
+												"7"
+											]
+										}
+									},
+									"status": "Unprocessable Content",
+									"code": 422,
+									"_postman_previewlanguage": null,
+									"header": [
+										{
+											"key": "Host",
+											"value": "127.0.0.1:8000"
+										},
+										{
+											"key": "Connection",
+											"value": "close"
+										},
+										{
+											"key": "X-Powered-By",
+											"value": "PHP/8.3.6"
+										},
+										{
+											"key": "Cache-Control",
+											"value": "no-cache, private"
+										},
+										{
+											"key": "Date",
+											"value": "Sun, 15 Feb 2026 21:19:25 GMT"
+										},
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										},
+										{
+											"key": "Access-Control-Allow-Origin",
+											"value": "*"
+										}
+									],
+									"cookie": [],
+									"body": "{\n    \"message\": \"Only Open transfers can be deleted.\"\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{token}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost"
+		},
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "stock_transfer_id",
+			"value": ""
+		}
+	]
+}
